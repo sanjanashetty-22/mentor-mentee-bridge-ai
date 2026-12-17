@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="card" style="max-width:600px"><h2>Mentee MCQ Analysis</h2>
+<form action="/submit-quiz" method="POST">
+{% for item in mcq %}
+{% set qnum = loop.index0 %}
+<div class="quiz-q"><b>{{ loop.index }}. {{ item.q }}</b><br>
+{% for opt in item.options %}
+<label><input type="radio" name="q{{ qnum }}" value="{{ opt }}" required> {{ opt }}</label><br>
+{% endfor %}</div>
+{% endfor %}
+<button type="submit">Submit</button>
+</form><a href="/index">Back</a></div></body></html>

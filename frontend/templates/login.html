@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><title>Login</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="card"><h2>Mentor Bridge AI - Login</h2>
+<form action="/login" method="POST">
+<input type="text" name="username" placeholder="Username" required>
+<input type="password" name="password" placeholder="Password" required>
+<select name="role"><option value="Student">Student</option><option value="Mentor">Mentor</option><option value="Alumni">Alumni</option></select>
+<button type="submit">Login</button>
+</form>
+<p>New user? <a href="/signup">Signup</a></p>
+<p><a href="/forgot">Forgot Password?</a></p>
+</div></body></html>

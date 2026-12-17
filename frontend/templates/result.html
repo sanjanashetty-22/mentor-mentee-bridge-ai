@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="card"><h2>Analysis Result</h2>
+<div class="result-box"><h3>Score: {{ score }}/5</h3><p>{{ result }}</p></div>
+{% for item in mcq %}<p><b>{{ item.q }}</b> - {{ answers[loop.index0] }}</p>{% endfor %}
+<a href="/index">Dashboard</a></div></body></html>

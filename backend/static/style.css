@@ -1,0 +1,71 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2ff;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  margin: 0;
+}
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 500px;
+}
+h2 { color: #4f46e5; text-align: center; }
+h3 { text-align: center; }
+input[type="text"], input[type="password"], select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+input[type="radio"] {
+  width: auto !important;
+  display: inline-block;
+  margin-right: 8px;
+  accent-color: #4f46e5;
+}
+button {
+  width: 100%;
+  padding: 12px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 5px 0;
+  font-size: 15px;
+}
+button:hover { background: #3730a3; }
+a { color: #4f46e5; text-decoration: none; }
+.quiz-q {
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.quiz-q label {
+  display: block;
+  margin: 8px 0;
+  cursor: pointer;
+}
+.result-box {
+  background: #e0f2e9;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  margin: 15px 0;
+}
+.row {
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 8px 0;
+  display: flex;
+  justify-content: space-between;
+}

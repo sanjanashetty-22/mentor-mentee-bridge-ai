@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><title>Chat</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="card" style="max-width:600px"><h2>Chat</h2>
+<div id="chat-box" style="height:200px;overflow-y:auto;background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:10px;"></div>
+<input type="text" id="msg" placeholder="Type message...">
+<button onclick="send()">Send</button>
+<br><br><a href="/index">Back</a></div>
+<script>
+function send(){let m=document.getElementById('msg').value; if(!m) return;
+document.getElementById('chat-box').innerHTML += '<p><b>You:</b> '+m+'</p>';
+document.getElementById('msg').value='';}
+</script></body></html>

@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><title>Forgot</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="card"><h2>Forgot Password</h2>
+<form action="/forgot" method="POST">
+<input type="text" name="username" placeholder="Username" required>
+<input type="password" name="new_password" placeholder="New Password" required>
+<button type="submit">Reset Password</button>
+</form>
+<p><a href="/login">Back to Login</a></p>
+</div></body></html>

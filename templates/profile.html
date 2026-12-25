@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Alumni Profile{% endblock %}
+{% block content %}<div class="heading"><div><p class="eyebrow">YOUR INFORMATION</p><h1>Alumni Profile</h1><p class="muted">Share your education and professional background.</p></div></div>
+<section class="panel form-panel"><form method="post" class="form-grid">
+<div><label>Full name</label><input name="full_name" value="{{ alumni.full_name }}" required></div>
+<div><label>Graduation year</label><input name="graduation_year" value="{{ alumni.graduation_year }}" placeholder="e.g. 2024"></div>
+<div><label>Branch / Department</label><input name="branch" value="{{ alumni.branch }}" placeholder="e.g. BCA - AI & ML"></div>
+<div><label>Current company</label><input name="company" value="{{ alumni.company }}" placeholder="Company or organisation"></div>
+<div><label>Current job role</label><input name="job_role" value="{{ alumni.job_role }}" placeholder="e.g. Data Analyst"></div>
+<div><label>Skills</label><input name="skills" value="{{ alumni.skills }}" placeholder="Python, communication"></div>
+<div><label>Years of experience</label><input name="experience" value="{{ alumni.experience }}" placeholder="e.g. 2 years"></div>
+<div class="wide"><label>Professional bio</label><textarea name="bio" rows="4">{{ alumni.bio }}</textarea></div>
+<div class="wide actions"><a class="outline" href="/dashboard">Cancel</a><button class="primary">Save profile</button></div>
+</form></section>{% endblock %}

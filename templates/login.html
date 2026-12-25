@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Alumni Login{% endblock %}
+{% block auth_content %}<section class="auth-card"><div class="brand dark">MENTOR<span>BRIDGE AI</span></div>
+<p class="eyebrow">ALUMNI PORTAL</p><h1>Welcome back</h1><p class="muted">Log in to connect with and guide students.</p>
+<form method="post"><label>Email address</label><input type="email" name="email" required placeholder="Enter your email">
+<label>Password</label><input type="password" name="password" required placeholder="Enter your password">
+<button class="primary">Log in</button></form><p class="foot">New here? <a href="/register">Create an alumni account</a></p></section>{% endblock %}

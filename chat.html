@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Chat - Mentor Bridge AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="card" style="max-width:600px">
+<h2>💬 Chat</h2>
+
+{% if partner %}
+<p>Chatting with: <b>{{ partner }}</b></p>
+
+<div style="height:300px;overflow-y:auto;background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:10px;text-align:left">
+{% for m in msgs %}
+{% if m['sender'] == username %}
+<p style="text-align:right"><b>You:</b> {{ m['message'] }}</p>
+{% else %}
+<p><b>{{ m['sender'] }}:</b> {{ m['message'] }}</p>
+{% endif %}
+{% else %}
+<p>No messages yet. Say hello 👋</p>
+{% endfor %}
+</div>
+
+<form method="POST" action="/chat">
+<input type="text" name="message" placeholder="Type message..." required style="width:70%;padding:10px">
+<button type="submit">Send</button>
+</form>
+
+{% else %}
+<p>No partner assigned yet. Register / assign first.</p>
+{% endif %}
+
+<br><br>
+<a href="/index">Back to Dashboard</a>
+</div>
+</body>
+</html>

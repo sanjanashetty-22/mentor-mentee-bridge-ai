@@ -1,0 +1,34 @@
+<html>
+<body style="font-family:Arial;text-align:center;margin-top:60px">
+<h1>Register</h1>
+<form method="POST" action="/register">
+<p>Full Name:<br><input name="fullname" required style="padding:10px;width:270px"></p>
+<p>Username:<br><input name="username" required style="padding:10px;width:270px"></p>
+<p>Password (8 Numbers):<br><input type="password" name="password" required style="padding:10px;width:270px"></p>
+<p>Role:<br>
+<select name="role" style="padding:10px;width:270px">
+<option>Student</option>
+<option>Mentor</option>
+<option>Alumni</option>
+</select></p>
+<p>Choose Your Mentor (Only for Students):<br>
+<select name="mentor_choice" style="padding:10px;width:270px">
+<option value="">-- Select Mentor --</option>
+{% for m in all_mentors %}
+<option value="{{ m[0] }}">{{ m[0] }}</option>
+{% endfor %}
+</select></p>
+
+<p>Choose Your Alumni (Only for Students):<br>
+<select name="alumni_choice" style="padding:10px;width:270px">
+<option value="">-- Select Alumni --</option>
+{% for a in all_alumni %}
+<option value="{{ a[0] }}">{{ a[0] }}</option>
+{% endfor %}
+</select></p>
+
+<button style="padding:10px 30px;background:#007bff;color:white;border:none">Register</button>
+</form>
+<p>Already have account? <a href="/">Login Here</a></p>
+</body>
+</html>

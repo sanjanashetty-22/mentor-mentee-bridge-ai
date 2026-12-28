@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><title>Login</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="card"><h2>Mentor Bridge AI - Login</h2>
+<form action="/login" method="POST">
+<input type="text" name="username" placeholder="Username" required>
+<div style="position:relative">
+<input id="pwd" type="password" name="password" placeholder="Password" style="width:100%;padding:10px">
+<span onclick="showPwd()" style="position:absolute;right:10px;top:10px;cursor:pointer">👁️</span>
+</div>
+<script>
+function showPwd(){
+  var p = document.getElementById('pwd');
+  if(p.type === 'password'){ p.type = 'text'; }
+  else { p.type = 'password'; }
+}
+</script>
+<select name="role"><option value="Student">Student</option><option value="Mentor">Mentor</option><option value="Alumni">Alumni</option></select>
+<button type="submit">Login</button>
+</form>
+<p>New user? <a href="/register">Register Here</a></p>
+<p><a href="/forgot">Forgot Password?</a></p>
+</div></body></html>

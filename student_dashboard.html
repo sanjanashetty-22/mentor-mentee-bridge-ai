@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Dashboard</title>
+<style>
+body{font-family:Arial;background:#eef2f7;display:flex;margin:0}
+.sidebar{width:210px;background:#0a2342;color:white;padding:20px;min-height:100vh}
+.sidebar a{color:white;display:block;margin:14px 0;text-decoration:none;font-size:15px}
+.main{flex:1;padding:20px}
+.top{display:flex;gap:15px;flex-wrap:wrap}
+.box{background:white;padding:15px;border-radius:12px;flex:1;min-width:140px}
+.card{background:white;padding:20px;border-radius:12px;margin-top:15px}
+.bar{height:12px;background:#eee;border-radius:10px;overflow:hidden;margin:6px 0}
+.fill{height:100%}
+.btn{background:#0a2342;color:white;padding:10px 15px;border:none;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<h3>MENTOR<br>BRIDGE AI</h3>
+<a href="/student_dashboard">📊 Overview</a>
+<a href="/student_profile">👤 My Profile</a>
+<a href="/student_dashboard">🗺️ My Roadmap</a>
+<a href="/student_dashboard">🎯 Skill Gap</a>
+<a href="/talk_to_alumni">💬 Talk to Alumni</a>
+<a href="/my_alumni_replies">💬 Alumni Replies</a>
+<a href="/logout">🚪 Logout</a>
+</div>
+
+<div class="main">
+<h2>Student Dashboard</h2>
+<p>Welcome, <b>{{ username }}</b> |
+Branch: <b>{{ profile[0] if profile else 'Not Set' }}</b> |
+Semester: <b>{{ profile[1] if profile else 'Not Set' }}</b> |
+Skills: <b>{{ profile[2] if profile else 'Not Set' }}</b> |
+Goal: <b>{{ profile[4] if profile else 'Not Set' }}</b>
+<a href="/student_profile">[Edit Profile]</a></p>
+
+<div class="top">
+<div class="box"><b>Readiness</b><h2>58%</h2>Placement score</div>
+<div class="box"><b>Roadmap</b><h2>45%</h2>Steps completed</div>
+<div class="box"><b>Sessions</b><h2>3</h2>Booked this month</div>
+<div class="box"><b>Skill Gaps</b><h2>5</h2>To improve</div>
+</div>
+
+<div style="display:flex;gap:15px;flex-wrap:wrap">
+<div class="card" style="flex:2;min-width:280px">
+<h3>ROADMAP PROGRESS</h3>
+HTML & CSS 100%<div class="bar"><div class="fill" style="width:100%;background:green"></div></div>
+JavaScript 70%<div class="bar"><div class="fill" style="width:70%;background:#2196F3"></div></div>
+React 30%<div class="bar"><div class="fill" style="width:30%;background:orange"></div></div>
+Mini Projects 10%<div class="bar"><div class="fill" style="width:10%;background:orange"></div></div>
+</div>
+
+<div class="card" style="flex:1;min-width:220px">
+<h3>MY MENTOR</h3>
+{% if mentor %}
+<p><b>{{ mentor }}</b><br>Mentor<br>Match 92%<br>Next: Fri, 4:00 PM</p>
+{% elif mentors %}
+<p><b>{{ mentors[0][0] }}</b><br>{{ mentors[0][1] }}<br>Match 92%<br>Next: Fri, 4:00 PM</p>
+{% else %}
+<p>No Mentor Yet</p>
+{% endif %}
+<button class="btn" style="width:100%" onclick="alert('Session Booked!')">Book Session</button>
+</div>
+</div>
+
+<div class="card">
+<h3>💬 MY MENTOR QUESTIONS {% if mentor %}- {{ mentor }}{% endif %}</h3>
+{% if queries %}
+<form method="POST" action="/my_queries">
+{% for qq in queries %}
+<p><b>Q:</b> {{ qq['question'] }}</p>
+<input name="answer_{{ qq['id'] }}" placeholder="Type your answer here" style="width:90%;padding:10px;border:1px solid #ccc;border-radius:8px">
+<hr>
+{% endfor %}
+<button class="btn" type="submit" style="width:100%;padding:15px;font-size:16px;background:green">Submit All Answers Together ✅</button>
+</form>
+{% else %}
+<p style="background:#d4edda;padding:10px;border-radius:8px">✅ All questions answered! Wait for new questions from Mentor.</p>
+{% endif %}
+</div>
+
+<div class="card">
+<h3>AI MENTOR MATCHES - Based on your Branch, Skills & Goal</h3>
+{% for m in mentors %}
+<p>✅ <b>{{ m[0] }}</b> - {{ m[1] }} - Match 92% - Skills match your profile</p>
+{% else %}
+<p>No mentors / alumni registered yet. Ask them to Register!</p>
+{% endfor %}
+<p style="background:#d4edda;padding:10px;border-radius:8px">Matched on branch, skills, interests and career goal.</p>
+</div>
+
+</div>
+</body>
+</html>

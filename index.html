@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard - Mentor Bridge AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="card" style="max-width:700px">
+<h2>Welcome, {{ session['username'] }}!</h2>
+<p>Role: {{ session['role'] }}</p>
+
+<h3>Dashboard</h3>
+<a href="/chat"><button type="button">Chat</button></a>
+<a href="/mentor_forwarded"><button type="button">🔴 Forwarded Problems</button></a>
+<hr>
+
+{% if role == 'Mentor' %}
+<div style="background:#eef2ff;padding:12px;border-radius:10px;text-align:left">
+<h3>📊 MENTOR ANALYSIS</h3>
+<p><b>Total Students:</b> {{ total_students }} | <b>Answered:</b> {{ answered_count }} | <b>Pending:</b> {{ total_students - answered_count }}</p>
+<p><b>🎓 My Alumni:</b> {{ alumni_name }}</p>
+{% if alerts %}
+<p style="background:#ffd6d6;padding:8px;border-radius:6px"><b>🔴 Alerts - Need Help:</b><br>
+{% for al in alerts %}- {{ al['student'] }}: {{ al['answer'] }}<br>{% endfor %}
+</p>
+{% else %}
+<p style="background:#d4edda;padding:8px;border-radius:6px">✅ No stress alerts. All students okay.</p>
+{% endif %}
+<p><b>Student List:</b> {{ students|join(', ') if students else 'No students yet' }}</p>
+</div>
+
+<h3>👥 Student-wise Mentor Analysis Report</h3>
+<table border="1" style="width:100%;border-collapse:collapse;text-align:left">
+<tr style="background:#0a2342;color:white"><th style="padding:8px">Student</th><th style="padding:8px">Answers</th><th style="padding:8px">Last Answer</th><th style="padding:8px">Status</th></tr>
+{% for r in student_report %}
+<tr><td style="padding:8px">{{ r['name'] }}</td><td style="padding:8px">{{ r['count'] }}</td><td style="padding:8px">{{ r['last'] }}</td><td style="padding:8px">{{ r['status'] }}</td></tr>
+{% else %}
+<tr><td colspan="4" style="padding:8px">No students assigned yet. Register a Student with your name as Mentor.</td></tr>
+{% endfor %}
+</table>
+
+<hr>
+<a href="/give_query?clean=1"><button style="padding:12px 20px;background:red;color:white;font-size:16px;border:none;border-radius:8px;cursor:pointer">🧹 Remove All Repeats</button></a><br><br>
+<h3>Ask Question to Students</h3>
+<form method="POST" action="/give_query">
+<div style="text-align:left; max-height:250px; overflow-y:auto; border:1px solid #ddd; padding:10px; border-radius:10px; background:#f8fafc;">
+<label><input type="checkbox" id="selectAll" onclick="document.querySelectorAll('.qcheck').forEach(c=>c.checked=this.checked)"> <b>Select All 25 Questions</b></label><br><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Are you understanding all subjects clearly? Which subject is difficult?"> Are you understanding all subjects clearly? Which subject is difficult?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Are you able to complete your assignments on time?"> Are you able to complete your assignments on time?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Do you have enough time for revision before exams?"> Do you have enough time for revision before exams?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Are you facing any problem with any teacher? Only I will see."> Are you facing any problem with any teacher? Only I will see.</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Do you understand what is taught in class, or do you feel lost?"> Do you understand what is taught in class, or do you feel lost?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Are you comfortable asking doubts in class?"> Are you comfortable asking doubts in class?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Do you have a proper study timetable at home?"> Do you have a proper study timetable at home?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Are you getting good marks, or are marks going down?"> Are you getting good marks, or are marks going down?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="How are you feeling today? Are you feeling stressed?"> How are you feeling today? Are you feeling stressed?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Do you feel exam pressure from family or teachers?"> Do you feel exam pressure from family or teachers?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Do you get proper sleep at night, or do you overthink?"> Do you get proper sleep at night, or do you overthink?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Do you feel tired even after sleeping?"> Do you feel tired even after sleeping?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Do you feel like crying or giving up sometimes?"> Do you feel like crying or giving up sometimes?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Is there too much pressure to get good marks?"> Is there too much pressure to get good marks?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Do you compare yourself with other students?"> Do you compare yourself with other students?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Do you feel scared about your future and placement?"> Do you feel scared about your future and placement?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Is everything okay at home? Any family problem?"> Is everything okay at home? Any family problem?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Are you comfortable in college? Any problem with friends?"> Are you comfortable in college? Any problem with friends?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Do you feel lonely in college even when friends are around?"> Do you feel lonely in college even when friends are around?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Do you have someone to share your problems with?"> Do you have someone to share your problems with?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Are you feeling sad, angry, or scared these days?"> Are you feeling sad, angry, or scared these days?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Are you facing any bullying or teasing in college?"> Are you facing any bullying or teasing in college?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Are you managing your phone / social media time well?"> Are you managing your phone / social media time well?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="Do you feel happy to come to college every day?"> Do you feel happy to come to college every day?</label><br>
+<label><input type="checkbox" class="qcheck" name="question" value="What is one thing you wish your Mentor / Alumni knew about you?"> What is one thing you wish your Mentor / Alumni knew about you?</label><br>
+</div>
+<p><input name="custom_question" placeholder="OR type your own personal question" style="width:100%;padding:10px"></p>
+<button type="submit">Send to My Students</button>
+</form>
+
+<h3>My Questions & Student Answers</h3>
+{% for qq in my_queries %}
+<p style="text-align:left"><b>Q{{qq['id']}}:</b> {{qq['question']}}<br>
+{% for a in all_answers %}
+{% if a['query_id'] == qq['id'] %} - {{a['student']}}: {{a['answer']}}<br>{% endif %}
+{% endfor %}
+</p>
+{% endfor %}
+{% endif %}
+
+{% if role != 'Mentor' %}
+<h3>My Mentor Questions - {{mentor}}</h3>
+{% for qq in queries %}
+<p style="text-align:left"><b>Q:</b> {{qq['question']}}</p>
+<form method="POST" action="/my_queries">
+<input type="hidden" name="query_id" value="{{qq['id']}}">
+<input name="answer" placeholder="Your Answer" required style="width:70%;padding:10px">
+<button type="submit">Submit</button>
+</form>
+<br>
+{% endfor %}
+{% if not queries %}<p>No questions yet from your Mentor.</p>{% endif %}
+{% endif %}
+
+<br><br>
+<a href="/logout">Logout</a>
+</div>
+</body>
+</html>

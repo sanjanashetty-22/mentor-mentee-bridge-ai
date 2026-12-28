@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><title>Student Profile</title>
+<style>body{font-family:Arial;background:#eef2f7;display:flex} .sidebar{width:200px;background:#0a2342;color:white;padding:20px;min-height:100vh} .sidebar a{color:white;display:block;margin:12px 0;text-decoration:none} .main{flex:1;padding:20px} .card{background:white;padding:20px;border-radius:12px;max-width:600px} input,select{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:8px} button{background:#0a2342;color:white;padding:12px;border:none;border-radius:8px;width:100%}</style></head>
+<body>
+<div class="sidebar"><h3>MENTOR<br>BRIDGE AI</h3><a href="/student_dashboard">Overview</a><a href="/student_profile">My Profile</a><a href="/student_dashboard">My Roadmap</a><a href="/student_dashboard">Skill Gap</a></div>
+<div class="main"><h2>Student Profile & Smart Matching</h2><p>AI matches mentors using profile and career goal</p>
+<div class="card"><h3>STUDENT PROFILE</h3>
+<form method="POST">
+<label>Branch</label><select name="branch" required><option>Computer Science</option><option>Information Science</option><option>Electronics</option><option>Mechanical</option><option>Civil</option></select>
+<label>Semester</label><select name="semester" required><option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option><option>4th Semester</option><option>5th Semester</option><option>6th Semester</option><option>7th Semester</option><option>8th Semester</option></select>
+<label>Skills (comma separated)</label><input name="skills" placeholder="HTML, CSS, Python" required>
+<label>Interests</label><select name="interests"><option>Web Development</option><option>Data Science</option><option>AI / ML</option><option>App Development</option></select>
+<label>Career Goal</label><select name="goal"><option>Internship</option><option>Placement</option><option>Higher Studies</option></select>
+<button>Save Profile & Find Mentors</button>
+</form></div></div></body></html>

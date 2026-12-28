@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><body style="font-family:Arial;background:#eef2f7;padding:20px">
+<a href="/student_dashboard">Back to Dashboard</a>
+<h2>My Group</h2>
+{% if my %}
+<p><b>Your Mentor:</b> {{ my[0] }}</p>
+<p><b>Your Alumni (If not comfortable, talk to Alumni):</b> {{ my[1] }}</p>
+<h3>Students in Your Group (10 or more):</h3>
+{% for s in members %}<p>👤 {{ s[0] }}</p>{% endfor %}
+{% else %}
+<p>You are not assigned yet. <a href="/search_mentor">Search Mentor</a></p>
+{% endif %}
+</body></html>

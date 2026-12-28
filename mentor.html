@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="card" style="max-width:600px"><h2>Mentor - All Results</h2>
+{% for r in rows %}<div class="row"><b>{{ r['mentee'] }}</b><span>Score {{ r['score'] }} - {{ r['result'] }}</span></div>
+{% else %}<p>No results yet</p>{% endfor %}
+<a href="/index">Back</a></div></body></html>

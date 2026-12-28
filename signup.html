@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><title>Signup</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="card"><h2>Signup</h2>
+<form action="/signup" method="POST">
+<input type="text" name="username" placeholder="Username" required>
+<input type="password" name="password" placeholder="Password" required>
+<select name="role"><option value="Student">Student</option><option value="Mentor">Mentor</option><option value="Alumni">Alumni</option></select>
+<button type="submit">Signup</button>
+</form>
+<p>Already have account? <a href="/login">Login</a></p>
+</div></body></html>
